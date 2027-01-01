@@ -2,455 +2,819 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="NEXORA ARTIFEX — The Art of Digital Creation.">
-<title>NEXORA ARTIFEX — The Art of Digital Creation</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#030916">
+<meta name="description" content="NEXORA ARTIFEX — Interactive Digital Showroom">
+<title>NEXORA ARTIFEX — Digital Showroom</title>
 
 <style>
 :root {
-  --page: #ffffff;
-  --ink: #10141b;
-  --muted: #777f8a;
-  --line: #e4e7eb;
-  --soft: #f7f8fa;
-  --content: 1180px;
+  --blue:#398cff;
+  --ice:#c9e5ff;
+  --line:rgba(143,193,255,.28);
 }
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  background: var(--page);
+* { box-sizing:border-box; }
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#030916;
+  color:#eaf4ff;
+  font-family:Arial,Helvetica,sans-serif;
+  overscroll-behavior:none;
+  touch-action:none;
 }
-
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--page);
-  font-family: "DM Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
+#world {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  outline:none;
 }
-
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
-
-.wrap {
-  width: min(calc(100% - 44px), var(--content));
-  margin-inline: auto;
+#loading {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  background:#030916;
+  color:#dceeff;
+  letter-spacing:5px;
+  font-size:11px;
+  transition:opacity .7s;
 }
-
-/* HEADER */
-.site-header {
-  height: 86px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 5;
-  background: #fff;
+#loading small {
+  display:block;
+  margin-top:14px;
+  color:#779bc5;
+  font-size:8px;
+  letter-spacing:3px;
 }
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+#loading.hide {
+  opacity:0;
+  pointer-events:none;
 }
-
+.hud {
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+.topbar {
+  position:absolute;
+  top:max(20px,env(safe-area-inset-top));
+  left:22px;
+  right:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-shadow:0 2px 15px #000;
 }
-
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-right: 1px solid #cbd0d7;
-  padding-right: 12px;
-  font: 300 36px Montserrat, sans-serif;
+.symbol {
+  font:300 34px Georgia,serif;
+  padding-right:13px;
+  border-right:1px solid #9fc8f4;
 }
-
-.brand-name {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: Montserrat, sans-serif;
+.brand strong {
+  display:block;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:4px;
 }
-
-.brand-name strong {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 4px;
+.brand small {
+  display:block;
+  margin-top:5px;
+  color:#a8c8ed;
+  font-size:8px;
+  letter-spacing:4px;
 }
-
-.brand-name span {
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: var(--muted);
+.actions {
+  display:flex;
+  gap:7px;
+  pointer-events:auto;
 }
-
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 12px;
-  color: #535b66;
+.ui {
+  border:1px solid var(--line);
+  background:#06152acc;
+  color:#dcecff;
+  padding:11px 13px;
+  font-size:8px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
 }
-
-.desktop-nav a:hover { color: #000; }
-
-.menu-button {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--line);
-  background: #fff;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 20px;
+.ui.active {
+  border-color:#91c7ff;
+  box-shadow:0 0 18px #1688ff33;
 }
-
-/* HERO */
-.hero {
-  min-height: 430px;
-  padding: 92px 0 36px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.title {
+  position:absolute;
+  top:17%;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  text-align:center;
+  text-shadow:0 2px 20px #000;
 }
-
-.eyebrow {
-  margin: 0;
-  color: var(--muted);
-  font: 500 10px Montserrat, sans-serif;
-  letter-spacing: 5px;
+.title small {
+  font-size:9px;
+  letter-spacing:5px;
+  color:#b5cfea;
 }
-
-h1 {
-  margin: 24px 0 18px;
-  font: 300 clamp(36px, 6vw, 68px)/1.12 Montserrat, sans-serif;
-  letter-spacing: 5px;
+.title h1 {
+  margin:13px 0 9px;
+  font:300 clamp(26px,5vw,48px) Georgia,serif;
+  letter-spacing:6px;
 }
-
-.hero-description {
-  margin: 0;
-  color: #6d7580;
-  font-size: 13px;
-  letter-spacing: 2px;
+.title p {
+  font-size:9px;
+  letter-spacing:3px;
+  color:#b0c8e3;
 }
-
-/* EMPTY PRODUCT SHOWCASE AREA */
-.showcase {
-  width: min(calc(100% - 44px), 1080px);
-  margin: 0 auto;
+.zone-info {
+  position:absolute;
+  left:50%;
+  bottom:105px;
+  transform:translateX(-50%);
+  min-width:190px;
+  padding:11px 18px;
+  text-align:center;
+  background:#041126c9;
+  border:1px solid var(--line);
+  backdrop-filter:blur(12px);
 }
-
-.showcase-stage {
-  width: 100%;
-  aspect-ratio: 16 / 8.2;
-  min-height: 260px;
-  border: 1px dashed #cbd1d9;
-  background: #fff;
-  display: grid;
-  place-items: center;
+.zone-info small {
+  display:block;
+  color:#91b8e6;
+  font-size:8px;
+  letter-spacing:3px;
 }
-
-.stage-label {
-  color: #a0a7b0;
-  font: 400 10px Montserrat, sans-serif;
-  letter-spacing: 3px;
-  text-align: center;
+.zone-info strong {
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:2px;
 }
-
-/* INTRODUCTION */
-.introduction {
-  text-align: center;
-  padding: 86px 20px 78px;
+.zone-nav {
+  position:absolute;
+  left:50%;
+  bottom:max(20px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:flex;
+  width:min(95%,700px);
+  justify-content:center;
+  gap:7px;
+  pointer-events:auto;
 }
-
-.introduction h2 {
-  margin: 0 0 14px;
-  font: 400 clamp(23px, 3vw, 32px) Montserrat, sans-serif;
-  letter-spacing: 1px;
+.zone {
+  flex:1;
+  min-width:0;
+  min-height:40px;
+  padding:0 8px;
+  border:1px solid var(--line);
+  background:#041126d9;
+  color:#cde3ff;
+  font-size:8px;
+  letter-spacing:1px;
+  cursor:pointer;
 }
-
-.introduction p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+.zone.active {
+  border-color:#83bdff;
+  box-shadow:inset 0 0 20px #1688ff22;
+  color:white;
 }
-
-/* MAIN NAVIGATION */
-.navigation {
-  width: min(calc(100% - 44px), 1080px);
-  margin: 0 auto 90px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--line);
+.hint {
+  position:absolute;
+  bottom:77px;
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  font-size:8px;
+  color:#9bb9db;
+  letter-spacing:2px;
 }
-
-.nav-card {
-  min-height: 150px;
-  padding: 27px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-right: 1px solid var(--line);
-  transition: background .2s ease;
+#message {
+  position:fixed;
+  z-index:20;
+  top:90px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 15px;
+  background:#041126e8;
+  border:1px solid var(--line);
+  color:#dcecff;
+  font-size:9px;
+  letter-spacing:1px;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
 }
+#message.show { opacity:1; }
 
-.nav-card:last-child { border-right: 0; }
-.nav-card:hover { background: var(--soft); }
-
-.nav-number {
-  color: #a0a7b0;
-  font: 400 10px Montserrat, sans-serif;
-  letter-spacing: 2px;
+.mobile-controls {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
 }
-
-.nav-card strong {
-  font: 400 17px Montserrat, sans-serif;
+.mobile-controls.enabled { display:block; }
+.joystick {
+  position:absolute;
+  left:22px;
+  bottom:110px;
+  width:112px;
+  height:112px;
+  border:1px solid #8fc4ff66;
+  border-radius:50%;
+  background:#071a3566;
+  pointer-events:auto;
+  touch-action:none;
 }
-
-.nav-arrow {
-  align-self: flex-end;
-  font-size: 19px;
+.stick {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:43px;
+  height:43px;
+  transform:translate(-50%,-50%);
+  border:1px solid #a7d5ff;
+  border-radius:50%;
+  background:#1c64a888;
 }
-
-/* FOOTER */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: 32px 0;
+.look-zone {
+  position:absolute;
+  right:0;
+  bottom:90px;
+  width:48%;
+  height:48%;
+  pointer-events:auto;
+  touch-action:none;
 }
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+.mobile-label {
+  position:absolute;
+  left:25px;
+  bottom:87px;
+  color:#a6c6e9;
+  font-size:8px;
+  letter-spacing:2px;
 }
-
-.copyright {
-  color: #858c96;
-  font: 400 9px Montserrat, sans-serif;
-  letter-spacing: 2px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-  color: #5f6873;
-  font-size: 12px;
-}
-
-/* MOBILE */
-@media (max-width: 700px) {
-  .wrap { width: calc(100% - 38px); }
-
-  .site-header { height: 76px; }
-
-  .brand { gap: 11px; }
-  .brand-mark { width: 38px; height: 38px; font-size: 31px; }
-  .brand-name strong { font-size: 11px; letter-spacing: 3px; }
-  .brand-name span { font-size: 8px; letter-spacing: 3px; }
-
-  .desktop-nav { display: none; }
-
-  .menu-button { display: flex; }
-
-  .mobile-nav {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    right: 0;
-    padding: 18px 22px;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
+@media(max-width:600px) {
+  .topbar {
+    top:max(14px,env(safe-area-inset-top));
+    left:14px;
+    right:14px;
   }
-
-  .mobile-nav.open {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  .symbol { font-size:29px; }
+  .brand strong { font-size:10px; letter-spacing:3px; }
+  .brand small { font-size:7px; letter-spacing:3px; }
+  .ui { padding:10px 8px; font-size:7px; }
+  .title { top:17%; }
+  .title h1 { letter-spacing:4px; }
+  .zone-info { bottom:160px; }
+  .zone-nav {
+    bottom:max(13px,env(safe-area-inset-bottom));
+    gap:4px;
+    width:97%;
   }
-
-  .mobile-nav a {
-    font-size: 13px;
-    padding: 5px 0;
-  }
-
-  .hero {
-    min-height: 350px;
-    padding: 83px 18px 25px;
-  }
-
-  .eyebrow { font-size: 9px; letter-spacing: 4px; }
-  h1 { letter-spacing: 3px; margin: 20px 0 15px; }
-  .hero-description { font-size: 10px; letter-spacing: 1.5px; }
-
-  .showcase { width: calc(100% - 38px); }
-
-  .showcase-stage {
-    aspect-ratio: 1 / 1;
-    min-height: 260px;
-  }
-
-  .stage-label {
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-
-  .introduction { padding: 65px 20px 60px; }
-  .introduction p { font-size: 12px; }
-
-  .navigation {
-    width: calc(100% - 38px);
-    grid-template-columns: repeat(2, 1fr);
-    margin-bottom: 65px;
-  }
-
-  .nav-card {
-    min-height: 125px;
-    padding: 20px 16px;
-  }
-
-  .nav-card:nth-child(2) { border-right: 0; }
-  .nav-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .nav-card strong { font-size: 15px; }
-
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .footer-links { justify-content: center; }
+  .zone { padding:0 3px; font-size:7px; letter-spacing:.4px; }
+  .hint { display:none; }
+}
+@media(max-height:560px) {
+  .title { top:10%; }
+  .zone-info { bottom:76px; }
+  .zone-nav { bottom:8px; }
 }
 </style>
 </head>
 
 <body>
+<div id="loading">
+  NEXORA ARTIFEX
+  <small>PREPARING DIGITAL ENVIRONMENT</small>
+</div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="NEXORA ARTIFEX Home">
-      <span class="brand-mark">N</span>
-      <span class="brand-name">
+<canvas id="world"></canvas>
+
+<div class="hud">
+  <div class="topbar">
+    <div class="brand">
+      <div class="symbol">N</div>
+      <div>
         <strong>NEXORA</strong>
-        <span>ARTIFEX</span>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#creations">Creations</a>
-      <a href="#services">Services</a>
-      <a href="#lab">Lab</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <button class="menu-button" id="menuButton"
-      aria-label="Open navigation" aria-expanded="false">☰</button>
-  </div>
-
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="#creations">Creations</a>
-    <a href="#services">Services</a>
-    <a href="#lab">Lab</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="home">
-
-  <section class="hero">
-    <p class="eyebrow">WELCOME TO</p>
-    <h1>NEXORA<br>ARTIFEX</h1>
-    <p class="hero-description">THE ART OF DIGITAL CREATION</p>
-  </section>
-
-  <section class="showcase" aria-label="Main product showcase">
-    <div class="showcase-stage" id="laptop-showcase">
-      <span class="stage-label">PRODUCT SHOWCASE AREA</span>
+        <small>ARTIFEX</small>
+      </div>
     </div>
-  </section>
-
-  <section class="introduction">
-    <h2>A premium digital studio</h2>
-    <p>For the next generation.</p>
-  </section>
-
-  <nav class="navigation" aria-label="Explore the studio">
-    <a class="nav-card" id="creations" href="#creations">
-      <span class="nav-number">01 / EXPLORE</span>
-      <strong>Creations</strong>
-      <span class="nav-arrow">↗</span>
-    </a>
-
-    <a class="nav-card" id="services" href="#services">
-      <span class="nav-number">02 / DISCOVER</span>
-      <strong>Services</strong>
-      <span class="nav-arrow">↗</span>
-    </a>
-
-    <a class="nav-card" id="lab" href="#lab">
-      <span class="nav-number">03 / EXPERIMENT</span>
-      <strong>Lab</strong>
-      <span class="nav-arrow">↗</span>
-    </a>
-
-    <a class="nav-card" id="contact" href="#contact">
-      <span class="nav-number">04 / CONNECT</span>
-      <strong>Contact</strong>
-      <span class="nav-arrow">↗</span>
-    </a>
-  </nav>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span class="copyright">NEXORA ARTIFEX © 2027</span>
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#creations">Studio</a>
-      <a href="#contact">Contact</a>
+    <div class="actions">
+      <button class="ui active" id="cinemaBtn">CINEMATIC</button>
+      <button class="ui" id="walkBtn">WALK MODE</button>
     </div>
   </div>
-</footer>
 
-<script>
-(() => {
-  const button = document.getElementById("menuButton");
-  const nav = document.getElementById("mobileNav");
+  <div class="title">
+    <small>WELCOME TO</small>
+    <h1>NEXORA ARTIFEX</h1>
+    <p>THE ART OF DIGITAL CREATION</p>
+  </div>
 
-  button.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    button.setAttribute("aria-expanded", String(open));
-    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    button.textContent = open ? "×" : "☰";
+  <div class="zone-info">
+    <small id="zoneNumber">01 / MAIN ATRIUM</small>
+    <strong id="zoneName">THE SHOWROOM</strong>
+  </div>
+
+  <div class="hint" id="hint">DRAG TO LOOK · SELECT A ZONE TO EXPLORE</div>
+
+  <nav class="zone-nav">
+    <button class="zone active" data-zone="home">01 · HOME</button>
+    <button class="zone" data-zone="creations">02 · CREATIONS</button>
+    <button class="zone" data-zone="services">03 · SERVICES</button>
+    <button class="zone" data-zone="lab">04 · LAB</button>
+    <button class="zone" data-zone="contact">05 · CONTACT</button>
+  </nav>
+</div>
+
+<div class="mobile-controls" id="mobileControls">
+  <div class="joystick" id="joystick">
+    <div class="stick" id="stick"></div>
+  </div>
+  <div class="mobile-label">MOVE</div>
+  <div class="look-zone" id="lookZone"></div>
+</div>
+
+<div id="message"></div>
+
+<script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const canvas = document.getElementById("world");
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  powerPreference:"high-performance"
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030916);
+scene.fog = new THREE.FogExp2(0x030916,0.018);
+
+const camera = new THREE.PerspectiveCamera(
+  65,innerWidth/innerHeight,.1,100
+);
+const clock = new THREE.Clock();
+
+scene.add(new THREE.HemisphereLight(0x9bcaff,0x101827,1.2));
+
+const key = new THREE.DirectionalLight(0xd9ebff,2);
+key.position.set(5,10,7);
+scene.add(key);
+
+const blueLight = new THREE.PointLight(0x167cff,90,30,2);
+blueLight.position.set(0,4,-1);
+scene.add(blueLight);
+
+const sideA = new THREE.PointLight(0x276dff,45,20,2);
+sideA.position.set(-10,3,-5);
+scene.add(sideA);
+
+const sideB = new THREE.PointLight(0x276dff,45,20,2);
+sideB.position.set(10,3,-5);
+scene.add(sideB);
+
+const mat = {
+  floor:new THREE.MeshStandardMaterial({
+    color:0x07101e,metalness:.75,roughness:.3
+  }),
+  wall:new THREE.MeshStandardMaterial({
+    color:0x08172b,metalness:.65,roughness:.4
+  }),
+  metal:new THREE.MeshStandardMaterial({
+    color:0x182638,metalness:.92,roughness:.23
+  }),
+  silver:new THREE.MeshStandardMaterial({
+    color:0xa9c4df,metalness:.92,roughness:.2
+  }),
+  blue:new THREE.MeshStandardMaterial({
+    color:0x126dce,emissive:0x063d9b,
+    emissiveIntensity:1.2,metalness:.5,roughness:.25
+  }),
+  glass:new THREE.MeshStandardMaterial({
+    color:0x0b2443,emissive:0x06295a,
+    emissiveIntensity:.35,metalness:.3,
+    roughness:.2,transparent:true,opacity:.72
+  })
+};
+
+function box(parent,size,pos,material,rotation=0) {
+  const m = new THREE.Mesh(
+    new THREE.BoxGeometry(...size),material
+  );
+  m.position.set(...pos);
+  m.rotation.y = rotation;
+  parent.add(m);
+  return m;
+}
+function cylinder(parent,rt,rb,h,pos,material) {
+  const m = new THREE.Mesh(
+    new THREE.CylinderGeometry(rt,rb,h,64),material
+  );
+  m.position.set(...pos);
+  parent.add(m);
+  return m;
+}
+function ring(parent,r,t,pos,material) {
+  const m = new THREE.Mesh(
+    new THREE.TorusGeometry(r,t,10,100),material
+  );
+  m.rotation.x = Math.PI/2;
+  m.position.set(...pos);
+  parent.add(m);
+  return m;
+}
+function labelTexture(title,sub) {
+  const c = document.createElement("canvas");
+  c.width=1024; c.height=360;
+  const x=c.getContext("2d");
+  x.textAlign="center";
+  x.fillStyle="#dceeff";
+  x.font="300 68px Arial";
+  x.fillText(title,512,160);
+  x.fillStyle="#86b7ec";
+  x.font="24px Arial";
+  x.fillText(sub,512,220);
+  const t=new THREE.CanvasTexture(c);
+  t.colorSpace=THREE.SRGBColorSpace;
+  return t;
+}
+
+/* CENTRAL ATRIUM */
+box(scene,[38,.35,38],[0,-.22,0],mat.floor);
+box(scene,[38,9,.5],[0,4.25,-18],mat.wall);
+box(scene,[.5,9,38],[-18,4.25,0],mat.wall);
+box(scene,[.5,9,38],[18,4.25,0],mat.wall);
+box(scene,[38,.35,38],[0,8.8,0],mat.wall);
+
+ring(scene,8.3,.11,[0,8.52,0],mat.silver);
+ring(scene,7.8,.045,[0,8.48,0],mat.blue);
+ring(scene,9,.035,[0,8.5,0],mat.blue);
+
+for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  const x=Math.cos(a)*12;
+  const z=Math.sin(a)*12;
+  box(scene,[.12,.12,9],[x,8.48,z],mat.metal,-a);
+}
+
+for(const x of [-16,-12,12,16]){
+  for(const z of [-13,-5,5,13]){
+    box(scene,[.38,8.1,.38],[x,4,z],mat.metal);
+    box(scene,[.055,7.5,.055],[x+.22,4,z],mat.blue);
+  }
+}
+
+for(const x of [-12,-8,8,12])
+  box(scene,[.035,.018,30],[x,-.025,0],mat.blue);
+
+for(const z of [-13,-9,9,13])
+  box(scene,[30,.018,.035],[0,-.025,z],mat.blue);
+
+/* EMPTY LAPTOP SHOWCASE PLATFORM */
+cylinder(scene,4.3,4.5,.35,[0,0,0],mat.metal);
+cylinder(scene,3.9,4,.12,[0,.22,0],mat.silver);
+cylinder(scene,3.55,3.65,.12,[0,.34,0],mat.metal);
+cylinder(scene,3.15,3.2,.07,[0,.43,0],mat.glass);
+ring(scene,4.15,.045,[0,.2,0],mat.blue);
+ring(scene,3.45,.035,[0,.49,0],mat.blue);
+
+// Reserved empty space for the real V4 laptop.
+// No substitute model or placeholder object is inserted.
+
+/* FOUR GALLERY PORTALS */
+function createPortal(x,z,title,sub,rotation){
+  const g=new THREE.Group();
+  g.position.set(x,0,z);
+  g.rotation.y=rotation;
+  scene.add(g);
+
+  box(g,[.22,4.4,.35],[-2,2.2,0],mat.silver);
+  box(g,[.22,4.4,.35],[2,2.2,0],mat.silver);
+  box(g,[4.2,.22,.35],[0,4.4,0],mat.silver);
+
+  box(g,[.045,4,.04],[-1.84,2.2,.2],mat.blue);
+  box(g,[.045,4,.04],[1.84,2.2,.2],mat.blue);
+  box(g,[3.7,.045,.04],[0,4.22,.2],mat.blue);
+
+  box(g,[3.55,1.35,.12],[0,2.35,-.18],mat.glass);
+
+  const texture=labelTexture(title,sub);
+  const text=new THREE.Mesh(
+    new THREE.PlaneGeometry(3.25,1.14),
+    new THREE.MeshBasicMaterial({
+      map:texture,transparent:true,side:THREE.DoubleSide
+    })
+  );
+  text.position.set(0,2.35,-.105);
+  g.add(text);
+
+  box(g,[5.4,.08,3],[0,.02,.9],mat.metal);
+  box(g,[4.7,.035,2.5],[0,.08,.9],mat.blue);
+  box(g,[.08,2.8,1.7],[-2.8,1.4,.8],mat.metal);
+  box(g,[.08,2.8,1.7],[2.8,1.4,.8],mat.metal);
+}
+
+createPortal(-13.5,-12,"CREATIONS","DIGITAL WORKS",0);
+createPortal(13.5,-12,"SERVICES","STUDIO CAPABILITIES",Math.PI);
+createPortal(-13.5,12,"LAB","EXPERIMENTAL SYSTEMS",0);
+createPortal(13.5,12,"CONTACT","START A PROJECT",Math.PI);
+
+for(const s of [-1,1]){
+  box(scene,[.06,.06,24],[s*17.65,5.7,0],mat.blue);
+  box(scene,[.06,.06,24],[s*17.65,.5,0],mat.blue);
+}
+
+/* ZONE POSITIONS */
+const zones={
+  home:{
+    name:"THE SHOWROOM",number:"01 / MAIN ATRIUM",
+    p:new THREE.Vector3(0,5.4,15.8),
+    look:new THREE.Vector3(0,1.5,0)
+  },
+  creations:{
+    name:"CREATIONS GALLERY",number:"02 / DIGITAL WORKS",
+    p:new THREE.Vector3(-11.8,3.0,-5),
+    look:new THREE.Vector3(-13.5,2.2,-12)
+  },
+  services:{
+    name:"SERVICES GALLERY",number:"03 / STUDIO SERVICES",
+    p:new THREE.Vector3(11.8,3,-5),
+    look:new THREE.Vector3(13.5,2.2,-12)
+  },
+  lab:{
+    name:"EXPERIMENTAL LAB",number:"04 / FUTURE SYSTEMS",
+    p:new THREE.Vector3(-11.8,3,7),
+    look:new THREE.Vector3(-13.5,2.2,12)
+  },
+  contact:{
+    name:"CONTACT LOUNGE",number:"05 / START A PROJECT",
+    p:new THREE.Vector3(11.8,3,7),
+    look:new THREE.Vector3(13.5,2.2,12)
+  }
+};
+
+let mode="cinematic";
+let currentZone="home";
+let yaw=0,pitch=0;
+let travel=null;
+let cinematicAngle=0;
+
+const keys={};
+const movement=new THREE.Vector3();
+
+camera.position.set(0,5.4,15.8);
+camera.lookAt(0,1.5,0);
+
+function yawTo(from,to){
+  return Math.atan2(-(to.x-from.x),-(to.z-from.z));
+}
+function rotateCamera(){
+  camera.rotation.order="YXZ";
+  camera.rotation.set(pitch,yaw,0);
+}
+function notify(s){
+  const el=document.getElementById("message");
+  el.textContent=s;
+  el.classList.add("show");
+  clearTimeout(notify.timer);
+  notify.timer=setTimeout(()=>el.classList.remove("show"),1600);
+}
+function goToZone(id){
+  const z=zones[id];
+  if(!z)return;
+  currentZone=id;
+
+  document.getElementById("zoneNumber").textContent=z.number;
+  document.getElementById("zoneName").textContent=z.name;
+
+  document.querySelectorAll(".zone").forEach(b=>
+    b.classList.toggle("active",b.dataset.zone===id)
+  );
+
+  travel={
+    from:camera.position.clone(),
+    to:z.p.clone(),
+    look:z.look.clone(),
+    start:performance.now(),
+    duration:1500
+  };
+  notify("ENTERING "+z.name);
+}
+
+/* MODE SWITCH */
+const cinemaBtn=document.getElementById("cinemaBtn");
+const walkBtn=document.getElementById("walkBtn");
+const mobile=document.getElementById("mobileControls");
+
+function setMode(next){
+  mode=next;
+  travel=null;
+  cinemaBtn.classList.toggle("active",mode==="cinematic");
+  walkBtn.classList.toggle("active",mode==="walk");
+  mobile.classList.toggle("enabled",mode==="walk");
+
+  if(mode==="walk"){
+    const z=zones.home;
+    camera.position.set(0,1.7,14.5);
+    yaw=yawTo(camera.position,z.look);
+    pitch=0;
+    rotateCamera();
+    document.getElementById("hint").textContent=
+      "WASD TO MOVE · MOUSE OR TOUCH TO LOOK";
+    notify("WALK MODE");
+  }else{
+    document.exitPointerLock?.();
+    document.getElementById("hint").textContent=
+      "CINEMATIC SHOWROOM TOUR";
+    notify("CINEMATIC MODE");
+  }
+}
+cinemaBtn.onclick=()=>setMode("cinematic");
+walkBtn.onclick=()=>setMode("walk");
+
+document.querySelectorAll(".zone").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(mode==="walk")setMode("cinematic");
+    goToZone(b.dataset.zone);
   });
+});
 
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-label", "Open navigation");
-      button.textContent = "☰";
-    });
-  });
-})();
+/* KEYBOARD */
+window.addEventListener("keydown",e=>{
+  keys[e.code]=true;
+  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))
+    e.preventDefault();
+  if(e.code==="KeyC")setMode(mode==="walk"?"cinematic":"walk");
+});
+window.addEventListener("keyup",e=>keys[e.code]=false);
+
+/* DESKTOP LOOK */
+canvas.addEventListener("click",()=>{
+  if(mode==="walk" && matchMedia("(pointer:fine)").matches)
+    canvas.requestPointerLock?.();
+});
+document.addEventListener("mousemove",e=>{
+  if(mode!=="walk" || document.pointerLockElement!==canvas)return;
+  yaw-=e.movementX*.002;
+  pitch=THREE.MathUtils.clamp(pitch-e.movementY*.002,-1.1,1.1);
+  rotateCamera();
+});
+
+/* MOBILE JOYSTICK */
+const joystick=document.getElementById("joystick");
+const stick=document.getElementById("stick");
+const lookZone=document.getElementById("lookZone");
+
+let joyId=null,joyX=0,joyY=0;
+
+joystick.addEventListener("pointerdown",e=>{
+  joyId=e.pointerId;
+  joystick.setPointerCapture(e.pointerId);
+  moveJoy(e);
+});
+joystick.addEventListener("pointermove",e=>{
+  if(e.pointerId===joyId)moveJoy(e);
+});
+function moveJoy(e){
+  const r=joystick.getBoundingClientRect();
+  let dx=e.clientX-(r.left+r.width/2);
+  let dy=e.clientY-(r.top+r.height/2);
+  const len=Math.hypot(dx,dy),max=34;
+  if(len>max){dx=dx/len*max;dy=dy/len*max;}
+  joyX=dx/max;joyY=dy/max;
+  stick.style.left=`calc(50% + ${dx}px)`;
+  stick.style.top=`calc(50% + ${dy}px)`;
+}
+function stopJoy(e){
+  if(e.pointerId!==joyId)return;
+  joyId=null;joyX=0;joyY=0;
+  stick.style.left="50%";stick.style.top="50%";
+}
+joystick.addEventListener("pointerup",stopJoy);
+joystick.addEventListener("pointercancel",stopJoy);
+
+/* MOBILE LOOK */
+let lookId=null,lastX=0,lastY=0;
+lookZone.addEventListener("pointerdown",e=>{
+  if(mode!=="walk")return;
+  lookId=e.pointerId;
+  lastX=e.clientX;lastY=e.clientY;
+  lookZone.setPointerCapture(e.pointerId);
+});
+lookZone.addEventListener("pointermove",e=>{
+  if(e.pointerId!==lookId || mode!=="walk")return;
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;
+  lastX=e.clientX;lastY=e.clientY;
+  yaw-=dx*.004;
+  pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.05,1.05);
+  rotateCamera();
+});
+function stopLook(e){if(e.pointerId===lookId)lookId=null;}
+lookZone.addEventListener("pointerup",stopLook);
+lookZone.addEventListener("pointercancel",stopLook);
+
+/* CAMERA UPDATE */
+function updateCamera(dt,time){
+  if(travel){
+    const t=THREE.MathUtils.clamp(
+      (performance.now()-travel.start)/travel.duration,0,1
+    );
+    const e=t*t*(3-2*t);
+    camera.position.lerpVectors(travel.from,travel.to,e);
+    camera.lookAt(travel.look);
+    if(t>=1){
+      travel=null;
+      if(mode==="walk"){
+        yaw=yawTo(camera.position,zones[currentZone].look);
+        pitch=0;rotateCamera();
+      }
+    }
+    return;
+  }
+
+  if(mode==="cinematic"){
+    cinematicAngle+=dt*.075;
+    camera.position.set(
+      Math.sin(cinematicAngle)*15.8,
+      5.1+Math.sin(time*.25)*.18,
+      Math.cos(cinematicAngle)*15.8
+    );
+    camera.lookAt(0,1.5,0);
+    return;
+  }
+
+  const f=(keys.KeyW||keys.ArrowUp?1:0)-
+          (keys.KeyS||keys.ArrowDown?1:0)-joyY;
+  const s=(keys.KeyD||keys.ArrowRight?1:0)-
+          (keys.KeyA||keys.ArrowLeft?1:0)+joyX;
+
+  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+  const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+
+  movement.set(0,0,0);
+  movement.addScaledVector(forward,f);
+  movement.addScaledVector(right,s);
+  if(movement.lengthSq()>1)movement.normalize();
+
+  camera.position.addScaledVector(movement,5*dt);
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-16,16);
+  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-16,16);
+  camera.position.y=1.7;
+  rotateCamera();
+}
+
+/* RESIZE */
+window.addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* MAIN LOOP */
+let frames=0,elapsed=0;
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.04);
+  elapsed+=dt;
+  updateCamera(dt,elapsed);
+  blueLight.intensity=90*(.87+Math.sin(elapsed*1.4)*.1);
+  renderer.render(scene,camera);
+
+  if(++frames===5)
+    document.getElementById("loading").classList.add("hide");
+}
+animate();
+setMode("cinematic");
+goToZone("home");
+
+window.addEventListener("error",e=>{
+  console.error(e.message);
+  notify("VISUAL COMPONENT ERROR");
+});
 </script>
-
 </body>
 </html>
