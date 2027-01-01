@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<meta name="description" content="NEXORA ARTIFEX — The art of digital creation.">
+<title>NEXORA ARTIFEX — Digital Art & Creative Technology</title>
+<style>
+:root {
+  --bg:#050b14;
+  --panel:rgba(10,22,37,.78);
+  --line:rgba(154,190,222,.18);
+  --text:#eaf3fc;
+  --muted:#829bb4;
+  --blue:#79b9ec;
+  --silver:#c8d4df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(35,91,139,.22),transparent 48%),
+    radial-gradient(ellipse at 90% 90%,rgba(20,62,102,.16),transparent 45%),
+    linear-gradient(145deg,#091727,#050b14 58%,#07111e);
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.18;
+  background-image:linear-gradient(rgba(150,190,225,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(150,190,225,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at center,#000,transparent 85%);
+}
+header{
+  position:fixed;z-index:20;top:0;left:0;right:0;height:76px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(18px,5vw,76px);
+  border-bottom:1px solid rgba(160,190,220,.1);
+  background:rgba(5,11,20,.72);backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}
+.brand-mark{
+  width:34px;height:34px;border:1px solid #7199bb;border-radius:10px;
+  display:grid;place-items:center;color:#dceeff;font-size:13px;
+  box-shadow:0 0 22px #24527b55;
+}
+.brand-name{font-size:11px;letter-spacing:3px;font-weight:700}
+nav{display:flex;gap:clamp(12px,2.5vw,34px)}
+nav button{
+  background:none;border:0;color:#9aafc4;font-size:10px;
+  letter-spacing:1.5px;cursor:pointer;padding:12px 0;
+}
+nav button:hover,nav button.active{color:#fff}
+.menu{display:none}
+main{padding-top:76px}
+.hero{
+  min-height:calc(100svh - 76px);display:grid;
+  grid-template-columns:.82fr 1.18fr;align-items:center;
+  gap:20px;padding:38px clamp(18px,5vw,76px) 50px;
+  max-width:1600px;margin:auto;
+}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{
+  color:#82b5df;font-size:9px;letter-spacing:4px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow:before{content:"";width:28px;height:1px;background:#82b5df}
+h1{
+  font-size:clamp(38px,6vw,82px);line-height:.98;
+  letter-spacing:-3px;font-weight:500;margin:26px 0 20px;
+}
+h1 span{
+  display:block;color:transparent;
+  -webkit-text-stroke:1px #9cb8d0;
+}
+.hero-copy p{
+  color:var(--muted);font-size:13px;line-height:1.9;
+  max-width:390px;margin:0 0 30px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.action{
+  padding:14px 19px;border:1px solid #53799a;
+  background:linear-gradient(135deg,#1a3d5d,#0d2033);
+  color:#eaf5ff;font-size:9px;letter-spacing:1.5px;
+  text-decoration:none;cursor:pointer;
+}
+.action.secondary{background:transparent;border-color:var(--line);color:#a8bed2}
+.hero-meta{margin-top:50px;display:flex;gap:28px}
+.meta strong{display:block;font-size:10px;letter-spacing:1.5px;font-weight:500}
+.meta small{display:block;margin-top:7px;color:#617c96;font-size:8px;letter-spacing:1px}
+.laptop-stage{
+  min-width:0;position:relative;height:min(70vh,650px);
+  border:1px solid rgba(145,184,216,.13);border-radius:18px;
+  background:
+    radial-gradient(ellipse at 50% 53%,rgba(39,100,151,.23),transparent 58%),
+    linear-gradient(145deg,rgba(18,39,60,.42),rgba(5,12,21,.3));
+  overflow:hidden;box-shadow:0 35px 100px #0008,inset 0 0 50px #7ab8ed08;
+}
+.stage-label{
+  position:absolute;z-index:3;top:18px;left:20px;
+  font-size:8px;letter-spacing:2px;color:#7898b5;
+  pointer-events:none;
+}
+.stage-index{
+  position:absolute;z-index:3;right:20px;top:18px;
+  font-size:8px;letter-spacing:2px;color:#59748e;
+}
+.laptop-frame{position:absolute;inset:35px 0 28px}
+.laptop-frame iframe{
+  width:100%;height:100%;border:0;display:block;
+  background:#050b14;
+}
+.stage-bottom{
+  position:absolute;z-index:3;bottom:14px;left:20px;right:20px;
+  display:flex;justify-content:space-between;pointer-events:none;
+  color:#6f8ba6;font-size:8px;letter-spacing:1.5px;
+}
+.scroll-hint{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  color:#56728d;font-size:8px;letter-spacing:2px;
+}
+.section{
+  max-width:1400px;margin:auto;padding:110px clamp(18px,6vw,90px);
+}
+.section-top{display:flex;justify-content:space-between;gap:25px;align-items:end}
+.kicker{font-size:9px;letter-spacing:3px;color:#79b2df}
+h2{font-size:clamp(30px,5vw,56px);font-weight:400;letter-spacing:-1.8px;margin:15px 0}
+.section-intro{max-width:380px;color:var(--muted);font-size:12px;line-height:1.9}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.zone{
+  min-height:230px;padding:25px;position:relative;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(145deg,#10243a88,#081321bb);
+  cursor:pointer;transition:.35s;
+}
+.zone:hover{transform:translateY(-5px);border-color:#6f9fc6}
+.zone-num{font-size:9px;color:#6e9fc8;letter-spacing:2px}
+.zone h3{font-size:19px;font-weight:400;margin:50px 0 10px}
+.zone p{font-size:11px;color:#8199b0;line-height:1.8;max-width:260px}
+.zone:after{
+  content:"↗";position:absolute;right:22px;top:18px;
+  color:#79a9d0;font-size:17px;
+}
+.lab{
+  border:1px solid var(--line);padding:clamp(25px,5vw,60px);
+  background:radial-gradient(ellipse at 80% 20%,#1c4d7433,transparent 55%),#091523;
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+}
+.lab-mark{
+  height:220px;display:grid;place-items:center;
+  border:1px solid #54799a55;border-radius:50%;
+  width:220px;max-width:100%;margin:auto;
+  box-shadow:0 0 70px #2d78b433,inset 0 0 50px #2d78b422;
+}
+.lab-mark span{font-size:46px;font-weight:200;letter-spacing:-5px;color:#d2e5f7}
+footer{
+  padding:32px clamp(18px,5vw,76px);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:#617b94;font-size:9px;letter-spacing:1.5px;
+}
+#zonePanel{
+  position:fixed;z-index:30;inset:0;display:none;place-items:center;
+  background:#020711d9;backdrop-filter:blur(14px);padding:20px;
+}
+#zonePanel.open{display:grid}
+.panel-inner{
+  width:min(560px,100%);padding:35px;border:1px solid #557b9d66;
+  background:linear-gradient(145deg,#10243a,#07111d);
+}
+.panel-inner button{float:right;background:none;border:0;color:#bcd5e9;font-size:22px}
+.panel-inner h2{font-size:34px}
+.panel-inner p{font-size:12px;color:#8ca6bf;line-height:2}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;gap:25px;padding-top:45px}
+ .hero-copy{padding-top:18px}
+ .laptop-stage{height:55vh;min-height:340px}
+ .hero-meta{margin-top:30px}
+ .scroll-hint{display:none}
+ .zone-grid{grid-template-columns:1fr 1fr}
+ .section-top{display:block}
+}
+@media(max-width:560px){
+ header{height:64px;padding:0 16px}
+ .brand-name{font-size:9px;letter-spacing:2px}
+ nav{gap:11px}
+ nav button{font-size:8px;letter-spacing:.5px}
+ main{padding-top:64px}
+ .hero{padding:30px 14px 45px;min-height:auto}
+ h1{font-size:48px;letter-spacing:-2px}
+ .hero-copy p{font-size:12px}
+ .laptop-stage{height:390px;min-height:0;border-radius:12px}
+ .laptop-frame{inset:30px 0 25px}
+ .stage-label{left:12px;top:12px;font-size:7px}
+ .stage-index{right:12px;top:12px}
+ .stage-bottom{left:12px;right:12px;font-size:7px}
+ .zone-grid{grid-template-columns:1fr}
+ .zone{min-height:190px}
+ .section{padding:75px 16px}
+ .lab{grid-template-columns:1fr}
+ .lab-mark{height:170px;width:170px}
+ footer{font-size:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">
+    <span class="brand-mark">NA</span>
+    <span class="brand-name">NEXORA ARTIFEX</span>
+  </a>
+  <nav>
+    <button data-go="home" class="active">HOME</button>
+    <button data-go="creations">CREATIONS</button>
+    <button data-go="studio">STUDIO</button>
+    <button data-go="contact">CONTACT</button>
+  </nav>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">A CREATIVE TECHNOLOGY STUDIO</div>
+    <h1>THE ART OF <span>DIGITAL.</span></h1>
+    <p>
+      We transform imagination into immersive digital experiences.
+      Where design, technology and experimentation become one.
+    </p>
+    <div class="actions">
+      <a class="action" href="#creations">EXPLORE THE STUDIO</a>
+      <a class="action secondary" href="#contact">START A PROJECT</a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta"><strong>DESIGN</strong><small>FORM & FEEL</small></div>
+      <div class="meta"><strong>TECHNOLOGY</strong><small>BEYOND LIMITS</small></div>
+      <div class="meta"><strong>EXPERIMENT</strong><small>NEW WORLDS</small></div>
+    </div>
+  </div>
+
+  <div class="laptop-stage">
+    <div class="stage-label">ARTIFEX / OBJECT 001</div>
+    <div class="stage-index">VIRTUAL LAPTOP · V4</div>
+    <div class="laptop-frame">
+      <iframe id="v4" title="BLUCKY PRIME Virtual Laptop V4"
+        src="https://bluckyprime.github.io/virtual-laptop/foldable-oled-v4/"
+        loading="eager" allow="autoplay; fullscreen"></iframe>
+    </div>
+    <div class="stage-bottom"><span>INTERACTIVE OBJECT</span><span>TOUCH / DRAG TO EXPLORE</span></div>
+  </div>
+  <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
+</section>
+
+<section class="section" id="creations">
+  <div class="section-top">
+    <div><div class="kicker">01 / EXPLORE</div><h2>Beyond the ordinary.</h2></div>
+    <p class="section-intro">A digital environment built around crafted objects,
+      original ideas and technology-led experiences.</p>
+  </div>
+  <div class="zone-grid">
+    <article class="zone" data-panel="creations">
+      <div class="zone-num">01 — CREATIONS</div>
+      <h3>Digital Experiences</h3>
+      <p>Immersive interfaces, interactive products and distinctive web experiences.</p>
+    </article>
+    <article class="zone" data-panel="services">
+      <div class="zone-num">02 — SERVICES</div>
+      <h3>Creative Development</h3>
+      <p>Design and development shaped around a clear identity and purpose.</p>
+    </article>
+    <article class="zone" data-panel="lab">
+      <div class="zone-num">03 — THE LAB</div>
+      <h3>Future Experiments</h3>
+      <p>Exploring new interactions, visual systems and emerging technologies.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="studio">
+  <div class="lab">
+    <div>
+      <div class="kicker">02 / THE STUDIO</div>
+      <h2>Imagine.<br>Create.<br>Transcend.</h2>
+      <p class="section-intro">
+        NEXORA ARTIFEX is a creative technology direction within the
+        NEXORA universe — a place for digital art, crafted experiences
+        and ideas that move beyond convention.
+      </p>
+    </div>
+    <div class="lab-mark"><span>NA</span></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="kicker">03 / CONTACT</div>
+  <h2>Let's create<br>something different.</h2>
+  <p class="section-intro">A new digital experience begins with an idea.</p>
+  <a class="action" href="mailto:hello@nexora.art">GET IN TOUCH</a>
+</section>
+</main>
+
+<footer>
+  <span>NEXORA ARTIFEX</span>
+  <span>THE ART OF DIGITAL CREATION</span>
+  <span>© <span id="year"></span> NEXORA</span>
+</footer>
+
+<div id="zonePanel">
+  <div class="panel-inner">
+    <button id="closePanel" aria-label="Close">×</button>
+    <div class="kicker" id="panelKicker">NEXORA / ZONE</div>
+    <h2 id="panelTitle">Creations</h2>
+    <p id="panelText"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const panel = document.getElementById("zonePanel");
+  const content = {
+    creations: ["01 / CREATIONS","Digital Experiences",
+      "Immersive websites, interactive digital objects and distinctive visual experiences. This space will become the gallery for completed NEXORA ARTIFEX work."],
+    services: ["02 / SERVICES","Creative Development",
+      "A focused creative process combining visual direction, interface design and development. Service details and project enquiry flow will be added in the next stage."],
+    lab: ["03 / THE LAB","Future Experiments",
+      "An experimental space for 3D interfaces, interactive systems and emerging creative technology."]
+  };
+
+  function openPanel(key){
+    const item = content[key];
+    if(!item) return;
+    document.getElementById("panelKicker").textContent = item[0];
+    document.getElementById("panelTitle").textContent = item[1];
+    document.getElementById("panelText").textContent = item[2];
+    panel.classList.add("open");
+  }
+
+  document.querySelectorAll("[data-panel]").forEach(el => {
+    el.addEventListener("click", () => openPanel(el.dataset.panel));
+  });
+  document.getElementById("closePanel").addEventListener("click", () => panel.classList.remove("open"));
+  panel.addEventListener("click", e => {
+    if(e.target === panel) panel.classList.remove("open");
+  });
+  document.querySelectorAll("[data-go]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.go);
+      if(target) target.scrollIntoView({behavior:"smooth"});
+      document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  // Same-origin iframe: present the actual V4 3D viewport without its
+  // inspection control panel. If access is blocked, keep the original page.
+  const frame = document.getElementById("v4");
+  frame.addEventListener("load", () => {
+    try {
+      const doc = frame.contentDocument;
+      if(!doc) return;
+      const style = doc.createElement("style");
+      style.textContent = `
+        html,body,#app{width:100%!important;height:100%!important;overflow:hidden!important}
+        #app{display:block!important}
+        #controls{display:none!important}
+        #viewport{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important}
+        #viewportHeader,#viewportCenter,#viewportFooter{display:none!important}
+      `;
+      doc.head.appendChild(style);
+    } catch(err) {
+      console.warn("V4 display-only mode unavailable:", err);
+    }
+  });
+})();
+</script>
+</body>
+</html>
