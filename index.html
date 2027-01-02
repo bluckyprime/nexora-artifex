@@ -4,573 +4,629 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030711">
-<meta name="description" content="NEXORA ARTIFEX — The art of digital creation.">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>NEXORA ARTIFEX — The Art of Digital Creation</title>
+<meta name="description" content="NEXORA ARTIFEX — Digital art, crafted like Pagani.">
+<title>NEXORA ARTIFEX — Digital Art, Crafted Like Pagani.</title>
 
 <style>
 :root {
-  color-scheme:dark;
-  --bg:#030711;
-  --panel:#081321;
-  --silver:#dce7f4;
-  --muted:#8193a9;
-  --blue:#397fc0;
+  color-scheme: dark;
+  --night: #030711;
+  --silver: #e5edf7;
+  --muted: #a2b1c5;
+  --blue: #5caeff;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; background:var(--bg); }
-body {
-  margin:0;
-  color:#edf4fc;
+* { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  font-family: Inter, Arial, sans-serif;
+}
+body { color: var(--silver); }
+button { font: inherit; }
+#studio {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 10%,#10233b 0%,transparent 45%),
-    var(--bg);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+    radial-gradient(ellipse at 50% 65%, #102c4c 0%, transparent 48%),
+    linear-gradient(180deg,#02050d,#071426 70%,#030711);
 }
-a { color:inherit; text-decoration:none; }
-button { font:inherit; }
-.site-header {
-  position:sticky;
-  top:0;
-  z-index:30;
-  min-height:66px;
-  padding:0 clamp(18px,5vw,72px);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(160,190,220,.12);
-  background:rgba(3,7,17,.82);
-  backdrop-filter:blur(18px);
+#world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,rgba(2,5,13,.30),transparent 34%,transparent 68%,rgba(2,5,13,.52)),
+    radial-gradient(ellipse at 50% 58%,transparent 15%,rgba(1,5,13,.30) 100%);
+}
+.topbar {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 74px;
+  padding: max(20px,env(safe-area-inset-top)) 25px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .brand {
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:3px;
-  color:#e6eef8;
+  color: #edf4ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.brand span { color:#6e9bc6; }
-.nav {
-  display:flex;
-  gap:clamp(12px,3vw,34px);
-  font-size:10px;
-  letter-spacing:1.2px;
-  color:#9aacc1;
+.brand span { color: #78b7f3; }
+.menu {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(190,220,255,.25);
+  background: rgba(5,15,29,.35);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
 }
-.nav a:hover { color:white; }
-.eyebrow {
-  color:#78a9d6;
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
+.menu-lines {
+  width: 15px;
+  display: grid;
+  gap: 5px;
 }
-.journey {
-  height:245vh;
-  min-height:1700px;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(21,66,111,.25),transparent 52%),
-    linear-gradient(180deg,#030711,#050d18 65%,#030711);
+.menu-lines i {
+  display: block;
+  height: 1px;
+  background: #dcecff;
 }
-.journey-sticky {
-  position:sticky;
-  top:0;
-  height:calc(100svh - 66px);
-  min-height:560px;
-  overflow:hidden;
-  isolation:isolate;
+.hero {
+  position: absolute;
+  z-index: 3;
+  top: 17%;
+  left: 0;
+  right: 0;
+  padding: 0 22px;
+  text-align: center;
+  pointer-events: none;
 }
-.journey-sticky::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  opacity:.34;
-  background-image:
-    linear-gradient(rgba(130,170,210,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(130,170,210,.045) 1px,transparent 1px);
-  background-size:52px 52px;
-  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
+.signature {
+  color: #9fc9f1;
+  font-size: 9px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  text-transform: uppercase;
 }
-.journey-glow {
-  position:absolute;
-  width:min(80vw,800px);
-  aspect-ratio:1;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(20,75,130,.22),transparent 68%);
-  pointer-events:none;
+h1 {
+  max-width: 650px;
+  margin: 23px auto 17px;
+  color: #f0f5fc;
+  font-weight: 400;
+  font-size: clamp(27px,7.3vw,61px);
+  line-height: 1.13;
+  letter-spacing: -.8px;
+  text-wrap: balance;
+  text-shadow: 0 4px 35px rgba(0,0,0,.45);
 }
-.journey-title {
-  position:absolute;
-  z-index:5;
-  top:8%;
-  left:0;
-  width:100%;
-  text-align:center;
-  padding:0 18px;
-  opacity:var(--intro-opacity,1);
-  transform:translateY(calc((1 - var(--intro-opacity,1))*-35px));
-  pointer-events:none;
+.description {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #b0bfd1;
+  font-size: clamp(11px,2.9vw,14px);
+  line-height: 1.85;
+  letter-spacing: .15px;
 }
-.journey-title h1 {
-  margin:14px 0 10px;
-  font-size:clamp(30px,7vw,78px);
-  line-height:1;
-  letter-spacing:clamp(3px,1vw,10px);
-  font-weight:500;
+.explore-wrap {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: max(7.5%,env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
 }
-.journey-title p {
-  color:#91a5bc;
-  font-size:clamp(10px,1.5vw,13px);
-  letter-spacing:2px;
+.explore {
+  min-height: 49px;
+  min-width: 190px;
+  padding: 0 25px;
+  border: 1px solid rgba(160,205,248,.55);
+  border-radius: 2px;
+  background: rgba(5,16,30,.46);
+  color: #eaf4ff;
+  font-size: 9px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 35px rgba(36,126,210,.10);
+  transition: background .3s,border-color .3s,transform .3s;
 }
-.device-shell {
-  position:absolute;
-  z-index:3;
-  left:50%;
-  top:53%;
-  width:min(94vw,1120px);
-  height:min(70vh,720px);
-  min-height:340px;
-  transform:translate(-50%,-50%) scale(var(--model-scale,.34));
-  transform-origin:center;
-  border:1px solid rgba(126,174,218,.28);
-  border-radius:16px;
-  overflow:hidden;
-  background:#050b14;
-  box-shadow:
-    0 35px 100px rgba(0,0,0,.58),
-    0 0 65px rgba(25,93,155,.12);
-  will-change:transform;
+.explore:active { transform: scale(.97); }
+.explore:hover {
+  background: rgba(31,92,145,.34);
+  border-color: #a7d6ff;
 }
-.device-shell iframe {
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
-  background:#050b14;
-  pointer-events:none;
+.bottom-mark {
+  position: absolute;
+  z-index: 4;
+  bottom: max(2.2%,env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(175,201,230,.48);
+  font-size: 7px;
+  letter-spacing: 2px;
+  pointer-events: none;
 }
-.device-shell.interacting iframe { pointer-events:auto; }
-.device-glass {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  border:1px solid rgba(210,230,250,.10);
-  border-radius:16px;
-  box-shadow:inset 0 0 45px rgba(65,130,190,.05);
+#menuPanel, #explorePanel {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(2,7,16,.86);
+  backdrop-filter: blur(22px);
 }
-.model-controls {
-  position:absolute;
-  z-index:8;
-  left:50%;
-  bottom:5%;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:12px;
-  width:max-content;
-  max-width:94%;
+#menuPanel.open, #explorePanel.open { display: flex; }
+.panel-inner {
+  width: min(100%,420px);
+  text-align: center;
 }
-.model-toggle {
-  border:1px solid rgba(120,170,215,.45);
-  background:rgba(5,15,28,.82);
-  color:#d9e8f7;
-  border-radius:3px;
-  padding:12px 17px;
-  font-size:9px;
-  letter-spacing:1.7px;
-  cursor:pointer;
-  backdrop-filter:blur(12px);
+.panel-inner h2 {
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 2px;
 }
-.scroll-hint {
-  position:absolute;
-  right:clamp(16px,5vw,70px);
-  bottom:7%;
-  color:#7189a3;
-  font-size:9px;
-  letter-spacing:2px;
-  writing-mode:vertical-rl;
+.panel-inner p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
 }
-.journey-outro {
-  position:absolute;
-  z-index:2;
-  left:0;
-  right:0;
-  bottom:15%;
-  text-align:center;
-  padding:20px;
-  opacity:var(--outro-opacity,0);
-  transform:translateY(calc((1 - var(--outro-opacity,0))*35px));
-  pointer-events:none;
+.close-panel {
+  margin-top: 25px;
+  padding: 13px 22px;
+  border: 1px solid rgba(170,210,250,.4);
+  background: transparent;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
-.journey-outro h2 {
-  font-size:clamp(23px,5vw,54px);
-  font-weight:400;
-  letter-spacing:2px;
-  margin:0 0 12px;
+.panel-link {
+  display: block;
+  padding: 16px;
+  color: #e2efff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(170,210,250,.13);
+  font-size: 12px;
+  letter-spacing: 2px;
 }
-.journey-outro p {
-  color:#91a5bc;
-  font-size:12px;
-  letter-spacing:1px;
+#fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: #9fc9f1;
+  font-size: 12px;
+  line-height: 1.8;
 }
-.section {
-  padding:clamp(80px,12vw,150px) clamp(22px,8vw,120px);
-  position:relative;
+@media (min-width: 700px) {
+  .topbar { padding-left: 6vw; padding-right: 6vw; }
+  .hero { top: 18%; }
+  .explore-wrap { bottom: 8%; }
 }
-.section-heading {
-  max-width:760px;
-  margin-bottom:50px;
+@media (max-height: 650px) {
+  .hero { top: 14%; }
+  h1 { margin: 13px auto 10px; }
+  .description { max-width: 380px; }
 }
-.section-heading h2 {
-  margin:14px 0;
-  font-size:clamp(30px,5vw,62px);
-  font-weight:400;
-  letter-spacing:-1.5px;
-}
-.section-heading p {
-  max-width:590px;
-  color:var(--muted);
-  line-height:1.9;
-  font-size:14px;
-}
-.portfolio-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-}
-.portfolio-item {
-  min-height:260px;
-  padding:clamp(22px,4vw,46px);
-  border:1px solid rgba(140,180,220,.16);
-  background:
-    radial-gradient(ellipse at 80% 15%,rgba(35,92,145,.18),transparent 55%),
-    linear-gradient(145deg,#0b1929,#050b14);
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-}
-.portfolio-item small {
-  color:#78a9d6;
-  letter-spacing:2px;
-  font-size:9px;
-}
-.portfolio-item h3 {
-  font-size:clamp(20px,3vw,32px);
-  font-weight:400;
-  margin:12px 0 8px;
-}
-.portfolio-item p {
-  color:#91a5bc;
-  line-height:1.7;
-  font-size:12px;
-  max-width:430px;
-}
-.services {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.service {
-  padding:26px 22px;
-  min-height:210px;
-  border-top:1px solid rgba(125,170,215,.45);
-  background:linear-gradient(180deg,rgba(13,29,47,.55),transparent);
-}
-.service .number {
-  color:#6c9bc6;
-  font-size:10px;
-  letter-spacing:2px;
-}
-.service h3 {
-  font-size:19px;
-  font-weight:400;
-  margin:24px 0 12px;
-}
-.service p {
-  color:#91a5bc;
-  font-size:12px;
-  line-height:1.8;
-}
-.about-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-.about-mark {
-  min-height:300px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(130,175,220,.2);
-  background:radial-gradient(circle,rgba(27,82,135,.22),transparent 65%);
-  font-size:clamp(24px,5vw,54px);
-  letter-spacing:5px;
-  color:#d9e5f2;
-}
-.about-copy p {
-  color:#91a5bc;
-  line-height:1.9;
-  font-size:14px;
-}
-.contact {
-  text-align:center;
-  padding-top:120px;
-  padding-bottom:120px;
-  background:radial-gradient(ellipse at 50% 100%,rgba(23,76,125,.2),transparent 65%);
-}
-.contact h2 {
-  font-size:clamp(34px,7vw,76px);
-  font-weight:400;
-  margin:15px 0;
-}
-.contact p {
-  color:#91a5bc;
-  font-size:13px;
-  line-height:1.8;
-}
-.contact-link {
-  display:inline-block;
-  margin-top:24px;
-  border:1px solid #648db5;
-  padding:15px 24px;
-  font-size:10px;
-  letter-spacing:2px;
-}
-footer {
-  padding:25px;
-  text-align:center;
-  color:#657c96;
-  border-top:1px solid rgba(140,180,220,.12);
-  font-size:9px;
-  letter-spacing:2px;
-}
-@media(max-width:700px) {
-  .nav { gap:12px; font-size:8px; }
-  .brand { font-size:10px; letter-spacing:2px; }
-  .journey { min-height:1450px; height:220vh; }
-  .journey-sticky { min-height:520px; }
-  .journey-title { top:9%; }
-  .device-shell {
-    width:96vw;
-    height:55vh;
-    min-height:280px;
-    border-radius:10px;
-  }
-  .device-glass { border-radius:10px; }
-  .model-controls { bottom:4%; }
-  .scroll-hint { display:none; }
-  .portfolio-grid,.about-layout { grid-template-columns:1fr; }
-  .portfolio-item { min-height:220px; }
-  .services { grid-template-columns:1fr; }
-}
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
 </head>
 
 <body>
-<header class="site-header">
-  <a class="brand" href="#top">NEXORA <span>ARTIFEX</span></a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="#craft">CRAFT</a>
-    <a href="#services">SERVICES</a>
-    <a href="#about">STUDIO</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
-</header>
+<div id="studio">
+  <canvas id="world" aria-label="NEXORA ARTIFEX 3D environment"></canvas>
+  <div id="atmosphere"></div>
 
-<main id="top">
-  <section class="journey" id="masterpiece" aria-label="The V4 masterpiece">
-    <div class="journey-sticky" id="journeySticky">
-      <div class="journey-glow"></div>
-
-      <div class="journey-title" id="introCopy">
-        <div class="eyebrow">THE ART OF DIGITAL CREATION</div>
-        <h1>NEXORA ARTIFEX</h1>
-        <p>DESIGNED TO BE EXPERIENCED.</p>
-      </div>
-
-      <div class="device-shell" id="deviceShell">
-        <iframe
-          id="v4Experience"
-          title="BLUCKY PRIME Virtual Laptop V4"
-          src="https://bluckyprime.github.io/virtual-laptop/foldable-oled-v4/?embed=1&amp;published=1"
-          loading="eager"
-          allow="autoplay; fullscreen"
-          allowfullscreen>
-        </iframe>
-        <div class="device-glass"></div>
-      </div>
-
-      <div class="journey-outro" id="outroCopy">
-        <div class="eyebrow">BEYOND THE ORDINARY</div>
-        <h2>One object. A thousand possibilities.</h2>
-        <p>We create digital experiences that make people stop and look.</p>
-      </div>
-
-      <div class="model-controls">
-        <button class="model-toggle" id="modelToggle" type="button">
-          INTERACT WITH THE OBJECT
-        </button>
-      </div>
-
-      <div class="scroll-hint">SCROLL TO DISCOVER</div>
-    </div>
-  </section>
-
-  <section class="section" id="craft">
-    <div class="section-heading">
-      <div class="eyebrow">01 / DIGITAL CRAFT</div>
-      <h2>Not just a website.<br>A world of its own.</h2>
-      <p>
-        We shape digital spaces around a brand's character —
-        combining visual design, motion and purposeful interaction
-        into one connected experience.
-      </p>
-    </div>
-
-    <div class="portfolio-grid">
-      <article class="portfolio-item">
-        <small>IMMERSIVE EXPERIENCES</small>
-        <h3>Worlds that invite discovery.</h3>
-        <p>Distinctive digital environments with depth, movement and a clear identity.</p>
-      </article>
-      <article class="portfolio-item">
-        <small>INTERACTIVE OBJECTS</small>
-        <h3>Designed to respond.</h3>
-        <p>Products and ideas presented through purposeful, tactile digital interactions.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="section-heading">
-      <div class="eyebrow">02 / WHAT WE CREATE</div>
-      <h2>Digital work with a point of view.</h2>
-      <p>Every project begins with its own identity, not a generic template.</p>
-    </div>
-
-    <div class="services">
-      <article class="service">
-        <div class="number">01 — WEB</div>
-        <h3>Bespoke Websites</h3>
-        <p>Premium websites shaped around your business, audience and visual identity.</p>
-      </article>
-      <article class="service">
-        <div class="number">02 — EXPERIENCE</div>
-        <h3>Interactive Experiences</h3>
-        <p>Motion, responsive objects and digital storytelling that reward exploration.</p>
-      </article>
-      <article class="service">
-        <div class="number">03 — IDENTITY</div>
-        <h3>Digital Art Direction</h3>
-        <p>A coherent visual language across the details people see and remember.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="about-layout">
-      <div class="about-mark">N / A</div>
-      <div class="about-copy">
-        <div class="eyebrow">03 / THE STUDIO</div>
-        <h2>THE ART OF DIGITAL CREATION</h2>
-        <p>
-          NEXORA ARTIFEX is a creative digital studio focused on
-          distinctive websites and immersive digital experiences.
-          We believe technology should disappear into the experience —
-          leaving behind something memorable.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="eyebrow">04 / BEGIN SOMETHING DISTINCT</div>
-    <h2>Make your presence<br>unforgettable.</h2>
-    <p>Have an idea that deserves more than an ordinary website?</p>
-    <a class="contact-link" href="https://github.com/bluckyprime/nexora-artifex/issues">
-      START A PROJECT
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEXORA ARTIFEX home">
+      NEXORA <span>ARTIFEX</span>
     </a>
-  </section>
-</main>
+    <button class="menu" id="menuButton" aria-label="Open menu">
+      <span class="menu-lines"><i></i><i></i></span>
+    </button>
+  </header>
 
-<footer>NEXORA ARTIFEX · THE ART OF DIGITAL CREATION</footer>
+  <main class="hero">
+    <div class="signature">DIGITAL ART, CRAFTED LIKE PAGANI.</div>
+    <h1>YOUR BUSINESS DESERVES MORE THAN JUST A WEBSITE.</h1>
+    <p class="description">
+      We transform your products and services into immersive
+      digital experiences your customers can explore.
+    </p>
+  </main>
+
+  <div class="explore-wrap">
+    <button class="explore" id="exploreButton">TOUCH TO EXPLORE</button>
+  </div>
+
+  <div class="bottom-mark">A DIFFERENT KIND OF DIGITAL EXPERIENCE</div>
+  <div id="fallback">
+    This 3D experience needs WebGL support.<br>
+    Please try a modern browser with hardware acceleration enabled.
+  </div>
+
+  <section id="menuPanel" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="signature">NEXORA ARTIFEX</div>
+      <h2>DISCOVER THE STUDIO</h2>
+      <a class="panel-link" href="#craft">OUR APPROACH</a>
+      <a class="panel-link" href="#services">WHAT WE CREATE</a>
+      <a class="panel-link" href="#contact">START A PROJECT</a>
+      <button class="close-panel" data-close="menuPanel">CLOSE</button>
+    </div>
+  </section>
+
+  <section id="explorePanel" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="signature">THE EXPERIENCE BEGINS</div>
+      <h2>YOUR BUSINESS. REIMAGINED.</h2>
+      <p>
+        A digital presence should do more than display information.
+        It should let people experience what makes your business distinct.
+      </p>
+      <button class="close-panel" data-close="explorePanel">RETURN TO THE WORLD</button>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+
+const canvas = document.getElementById("world");
+const fallback = document.getElementById("fallback");
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: window.devicePixelRatio < 2,
+    alpha: false,
+    powerPreference: "high-performance"
+  });
+} catch (error) {
+  fallback.style.display = "flex";
+  throw error;
+}
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#030711");
+scene.fog = new THREE.FogExp2("#030711", 0.027);
+
+const camera = new THREE.PerspectiveCamera(
+  43, window.innerWidth / window.innerHeight, 0.1, 100
+);
+camera.position.set(0, 1.05, 9.5);
+camera.lookAt(0, 0.2, -2.2);
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+scene.add(new THREE.AmbientLight("#8aa9ca", 0.62));
+
+const keyLight = new THREE.DirectionalLight("#d8eaff", 1.65);
+keyLight.position.set(-4, 7, 5);
+scene.add(keyLight);
+
+const blueLight = new THREE.PointLight("#167bd4", 45, 25);
+blueLight.position.set(3, 1, -4);
+scene.add(blueLight);
+
+const rimLight = new THREE.PointLight("#5ab9ff", 28, 22);
+rimLight.position.set(-5, -1, -3);
+scene.add(rimLight);
+
+// Star field
+{
+  const count = 850;
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positions[i*3] = (Math.random() - 0.5) * 42;
+    positions[i*3+1] = (Math.random() - 0.5) * 24;
+    positions[i*3+2] = -Math.random() * 28 - 3;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position", new THREE.BufferAttribute(positions, 3)
+  );
+  const stars = new THREE.Points(
+    geometry,
+    new THREE.PointsMaterial({
+      color: "#a8c9eb",
+      size: 0.035,
+      transparent: true,
+      opacity: 0.72,
+      sizeAttenuation: true
+    })
+  );
+  scene.add(stars);
+}
+
+// Distant Earth-like planetary horizon
+const planetGroup = new THREE.Group();
+planetGroup.position.set(0, -7.1, -10.5);
+scene.add(planetGroup);
+
+const planet = new THREE.Mesh(
+  new THREE.SphereGeometry(6.7, 64, 48),
+  new THREE.MeshStandardMaterial({
+    color: "#174a78",
+    roughness: 0.88,
+    metalness: 0.08,
+    emissive: "#06294c",
+    emissiveIntensity: 0.45
+  })
+);
+planetGroup.add(planet);
+
+// Subtle atmospheric rim
+const atmosphere = new THREE.Mesh(
+  new THREE.SphereGeometry(6.83, 64, 48),
+  new THREE.MeshBasicMaterial({
+    color: "#4caeff",
+    transparent: true,
+    opacity: 0.16,
+    side: THREE.BackSide
+  })
+);
+planetGroup.add(atmosphere);
+
+// Planet surface bands
+const cloudMaterial = new THREE.MeshBasicMaterial({
+  color: "#70b9ec",
+  transparent: true,
+  opacity: 0.09,
+  wireframe: true
+});
+const cloudShell = new THREE.Mesh(
+  new THREE.SphereGeometry(6.74, 34, 22),
+  cloudMaterial
+);
+planetGroup.add(cloudShell);
+
+// Architectural portal rings
+const architecture = new THREE.Group();
+scene.add(architecture);
+
+function makeArch(radius, tube, color, z, rotation) {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(radius, tube, 12, 120),
+    new THREE.MeshStandardMaterial({
+      color,
+      metalness: 0.82,
+      roughness: 0.28,
+      emissive: "#12385d",
+      emissiveIntensity: 0.22
+    })
+  );
+  ring.position.set(0, 0.3, z);
+  ring.rotation.set(rotation.x, rotation.y, rotation.z);
+  architecture.add(ring);
+  return ring;
+}
+
+makeArch(5.9, 0.045, "#819bb8", -5.5, {x:0,y:0,z:0});
+makeArch(7.1, 0.025, "#315c83", -7.1, {x:0.12,y:0,z:0});
+makeArch(8.4, 0.018, "#426d96", -9, {x:-0.12,y:0,z:0});
+
+// Reflective floor
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(80, 80),
+  new THREE.MeshStandardMaterial({
+    color: "#071321",
+    metalness: 0.72,
+    roughness: 0.3
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(0, -2.1, -5);
+scene.add(floor);
+
+// Fine floor perspective lines
+const grid = new THREE.GridHelper(45, 36, "#24517a", "#142c45");
+grid.position.set(0, -2.075, -5);
+grid.material.transparent = true;
+grid.material.opacity = 0.19;
+scene.add(grid);
+
+// Generic small laptop in the distance
+const laptop = new THREE.Group();
+laptop.position.set(1.35, -1.58, -0.1);
+laptop.rotation.y = -0.25;
+laptop.scale.setScalar(0.78);
+scene.add(laptop);
+
+const silverMaterial = new THREE.MeshStandardMaterial({
+  color: "#8799ac",
+  metalness: 0.92,
+  roughness: 0.24
+});
+const darkMaterial = new THREE.MeshStandardMaterial({
+  color: "#081421",
+  metalness: 0.55,
+  roughness: 0.22
+});
+const screenGlow = new THREE.MeshBasicMaterial({
+  color: "#1766a5"
+});
+
+// Laptop keyboard/base
+const base = new THREE.Mesh(
+  new THREE.BoxGeometry(1.85, 0.075, 1.15),
+  silverMaterial
+);
+base.position.y = 0;
+laptop.add(base);
+
+// Trackpad detail
+const trackpad = new THREE.Mesh(
+  new THREE.BoxGeometry(0.46, 0.008, 0.30),
+  new THREE.MeshStandardMaterial({
+    color: "#51677e",
+    metalness: 0.65,
+    roughness: 0.35
+  })
+);
+trackpad.position.set(0, 0.041, 0.28);
+laptop.add(trackpad);
+
+// Upright screen
+const screen = new THREE.Group();
+screen.position.set(0, 0.03, -0.53);
+screen.rotation.x = -0.10;
+laptop.add(screen);
+
+const displayFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(1.83, 1.17, 0.065),
+  silverMaterial
+);
+displayFrame.position.set(0, 0.59, 0);
+screen.add(displayFrame);
+
+const display = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.69, 1.03),
+  new THREE.MeshBasicMaterial({color:"#061b34"})
+);
+display.position.set(0, 0.59, 0.035);
+screen.add(display);
+
+const displayLight = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.69, 1.03),
+  new THREE.MeshBasicMaterial({
+    color: "#176db5",
+    transparent: true,
+    opacity: 0.36
+  })
+);
+displayLight.position.set(0, 0.59, 0.037);
+screen.add(displayLight);
+
+// Small light on the floor beneath laptop
+const laptopGlow = new THREE.PointLight("#1689ed", 7, 4);
+laptopGlow.position.set(1.4, -1.65, 0);
+scene.add(laptopGlow);
+
+// Gentle camera interaction
+let pointerX = 0;
+let pointerY = 0;
+let targetX = 0;
+let targetY = 0;
+
+function onPointerMove(event) {
+  const w = Math.max(1, window.innerWidth);
+  const h = Math.max(1, window.innerHeight);
+  targetX = (event.clientX / w - 0.5) * 0.42;
+  targetY = (event.clientY / h - 0.5) * 0.20;
+}
+window.addEventListener("pointermove", onPointerMove, {passive:true});
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  pointerX += (targetX - pointerX) * 0.025;
+  pointerY += (targetY - pointerY) * 0.025;
+
+  camera.position.x = pointerX;
+  camera.position.y = 1.05 - pointerY;
+  camera.lookAt(0, 0.2, -2.2);
+
+  planet.rotation.y = t * 0.012;
+  cloudShell.rotation.y = -t * 0.018;
+  architecture.rotation.y = Math.sin(t * 0.08) * 0.018;
+
+  laptop.position.y = -1.58 + Math.sin(t * 0.55) * 0.025;
+  laptop.rotation.y = -0.25 + Math.sin(t * 0.18) * 0.025;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+function resize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.fov = w < 600 ? 48 : 43;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(w, h);
+}
+window.addEventListener("resize", resize);
+
+// Release GPU resources when the browser hides the page.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) renderer.setAnimationLoop(null);
+  else renderer.setAnimationLoop(null);
+});
+</script>
 
 <script>
-(() => {
-  const journey = document.getElementById("masterpiece");
-  const shell = document.getElementById("deviceShell");
-  const toggle = document.getElementById("modelToggle");
-  const intro = document.getElementById("introCopy");
-  const outro = document.getElementById("outroCopy");
-  const iframe = document.getElementById("v4Experience");
+const menuButton = document.getElementById("menuButton");
+const exploreButton = document.getElementById("exploreButton");
 
-  let interacting = false;
-  let raf = 0;
-
-  function clamp(v) {
-    return Math.max(0, Math.min(1, v));
-  }
-
-  function updateJourney() {
-    raf = 0;
-
-    const rect = journey.getBoundingClientRect();
-    const range = Math.max(1, journey.offsetHeight - window.innerHeight);
-    const progress = clamp(-rect.top / range);
-
-    let scale;
-    if (progress < 0.46) {
-      scale = 0.34 + (progress / 0.46) * 0.66;
-    } else {
-      scale = 1 - ((progress - 0.46) / 0.54) * 0.58;
-    }
-
-    journey.style.setProperty("--model-scale", scale.toFixed(4));
-    journey.style.setProperty(
-      "--intro-opacity",
-      clamp(1 - progress * 2.3).toFixed(4)
-    );
-    journey.style.setProperty(
-      "--outro-opacity",
-      clamp((progress - 0.62) / 0.30).toFixed(4)
-    );
-  }
-
-  function requestUpdate() {
-    if (!raf) raf = requestAnimationFrame(updateJourney);
-  }
-
-  window.addEventListener("scroll", requestUpdate, {passive:true});
-  window.addEventListener("resize", requestUpdate);
-  requestUpdate();
-
-  toggle.addEventListener("click", () => {
-    interacting = !interacting;
-    shell.classList.toggle("interacting", interacting);
-    toggle.textContent = interacting
-      ? "RETURN TO SCROLL"
-      : "INTERACT WITH THE OBJECT";
-  });
-
-  iframe.addEventListener("load", () => {
-    // The model remains non-interactive until explicitly selected.
-    iframe.style.pointerEvents = interacting ? "auto" : "none";
-  });
-})();
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.warn("Service worker:", error));
-  });
+function openPanel(id) {
+  const panel = document.getElementById(id);
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden","false");
 }
+function closePanel(id) {
+  const panel = document.getElementById(id);
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden","true");
+}
+menuButton.addEventListener("click", () => openPanel("menuPanel"));
+exploreButton.addEventListener("click", () => openPanel("explorePanel"));
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => closePanel(button.dataset.close));
+});
+document.querySelectorAll("#menuPanel a").forEach(link => {
+  link.addEventListener("click", () => closePanel("menuPanel"));
+});
 </script>
 </body>
 </html>
