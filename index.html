@@ -2,399 +2,573 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width,initial-scale=1,maximum-scale=1,
- user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030711">
-<meta name="description"
- content="NEXORA ARTIFEX — An immersive digital environment.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="description" content="NEXORA ARTIFEX — The art of digital creation.">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>NEXORA ARTIFEX</title>
+<title>NEXORA ARTIFEX — The Art of Digital Creation</title>
 
 <style>
 :root {
-  color-scheme: dark;
-  background: #030711;
+  color-scheme:dark;
+  --bg:#030711;
+  --panel:#081321;
+  --silver:#dce7f4;
+  --muted:#8193a9;
+  --blue:#397fc0;
 }
-* {
-  box-sizing: border-box;
-}
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  background: #030711;
-  touch-action: none;
-}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; background:var(--bg); }
 body {
-  position: fixed;
-  inset: 0;
+  margin:0;
+  color:#edf4fc;
+  background:
+    radial-gradient(ellipse at 50% 10%,#10233b 0%,transparent 45%),
+    var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
 }
-canvas {
-  position: fixed;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  outline: none;
-  touch-action: none;
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  min-height:66px;
+  padding:0 clamp(18px,5vw,72px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(160,190,220,.12);
+  background:rgba(3,7,17,.82);
+  backdrop-filter:blur(18px);
+}
+.brand {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:#e6eef8;
+}
+.brand span { color:#6e9bc6; }
+.nav {
+  display:flex;
+  gap:clamp(12px,3vw,34px);
+  font-size:10px;
+  letter-spacing:1.2px;
+  color:#9aacc1;
+}
+.nav a:hover { color:white; }
+.eyebrow {
+  color:#78a9d6;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.journey {
+  height:245vh;
+  min-height:1700px;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(21,66,111,.25),transparent 52%),
+    linear-gradient(180deg,#030711,#050d18 65%,#030711);
+}
+.journey-sticky {
+  position:sticky;
+  top:0;
+  height:calc(100svh - 66px);
+  min-height:560px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.journey-sticky::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.34;
+  background-image:
+    linear-gradient(rgba(130,170,210,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(130,170,210,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
+}
+.journey-glow {
+  position:absolute;
+  width:min(80vw,800px);
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(20,75,130,.22),transparent 68%);
+  pointer-events:none;
+}
+.journey-title {
+  position:absolute;
+  z-index:5;
+  top:8%;
+  left:0;
+  width:100%;
+  text-align:center;
+  padding:0 18px;
+  opacity:var(--intro-opacity,1);
+  transform:translateY(calc((1 - var(--intro-opacity,1))*-35px));
+  pointer-events:none;
+}
+.journey-title h1 {
+  margin:14px 0 10px;
+  font-size:clamp(30px,7vw,78px);
+  line-height:1;
+  letter-spacing:clamp(3px,1vw,10px);
+  font-weight:500;
+}
+.journey-title p {
+  color:#91a5bc;
+  font-size:clamp(10px,1.5vw,13px);
+  letter-spacing:2px;
+}
+.device-shell {
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:53%;
+  width:min(94vw,1120px);
+  height:min(70vh,720px);
+  min-height:340px;
+  transform:translate(-50%,-50%) scale(var(--model-scale,.34));
+  transform-origin:center;
+  border:1px solid rgba(126,174,218,.28);
+  border-radius:16px;
+  overflow:hidden;
+  background:#050b14;
+  box-shadow:
+    0 35px 100px rgba(0,0,0,.58),
+    0 0 65px rgba(25,93,155,.12);
+  will-change:transform;
+}
+.device-shell iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#050b14;
+  pointer-events:none;
+}
+.device-shell.interacting iframe { pointer-events:auto; }
+.device-glass {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border:1px solid rgba(210,230,250,.10);
+  border-radius:16px;
+  box-shadow:inset 0 0 45px rgba(65,130,190,.05);
+}
+.model-controls {
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:5%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:max-content;
+  max-width:94%;
+}
+.model-toggle {
+  border:1px solid rgba(120,170,215,.45);
+  background:rgba(5,15,28,.82);
+  color:#d9e8f7;
+  border-radius:3px;
+  padding:12px 17px;
+  font-size:9px;
+  letter-spacing:1.7px;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+}
+.scroll-hint {
+  position:absolute;
+  right:clamp(16px,5vw,70px);
+  bottom:7%;
+  color:#7189a3;
+  font-size:9px;
+  letter-spacing:2px;
+  writing-mode:vertical-rl;
+}
+.journey-outro {
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  bottom:15%;
+  text-align:center;
+  padding:20px;
+  opacity:var(--outro-opacity,0);
+  transform:translateY(calc((1 - var(--outro-opacity,0))*35px));
+  pointer-events:none;
+}
+.journey-outro h2 {
+  font-size:clamp(23px,5vw,54px);
+  font-weight:400;
+  letter-spacing:2px;
+  margin:0 0 12px;
+}
+.journey-outro p {
+  color:#91a5bc;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.section {
+  padding:clamp(80px,12vw,150px) clamp(22px,8vw,120px);
+  position:relative;
+}
+.section-heading {
+  max-width:760px;
+  margin-bottom:50px;
+}
+.section-heading h2 {
+  margin:14px 0;
+  font-size:clamp(30px,5vw,62px);
+  font-weight:400;
+  letter-spacing:-1.5px;
+}
+.section-heading p {
+  max-width:590px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+.portfolio-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.portfolio-item {
+  min-height:260px;
+  padding:clamp(22px,4vw,46px);
+  border:1px solid rgba(140,180,220,.16);
+  background:
+    radial-gradient(ellipse at 80% 15%,rgba(35,92,145,.18),transparent 55%),
+    linear-gradient(145deg,#0b1929,#050b14);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.portfolio-item small {
+  color:#78a9d6;
+  letter-spacing:2px;
+  font-size:9px;
+}
+.portfolio-item h3 {
+  font-size:clamp(20px,3vw,32px);
+  font-weight:400;
+  margin:12px 0 8px;
+}
+.portfolio-item p {
+  color:#91a5bc;
+  line-height:1.7;
+  font-size:12px;
+  max-width:430px;
+}
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.service {
+  padding:26px 22px;
+  min-height:210px;
+  border-top:1px solid rgba(125,170,215,.45);
+  background:linear-gradient(180deg,rgba(13,29,47,.55),transparent);
+}
+.service .number {
+  color:#6c9bc6;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.service h3 {
+  font-size:19px;
+  font-weight:400;
+  margin:24px 0 12px;
+}
+.service p {
+  color:#91a5bc;
+  font-size:12px;
+  line-height:1.8;
+}
+.about-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.about-mark {
+  min-height:300px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(130,175,220,.2);
+  background:radial-gradient(circle,rgba(27,82,135,.22),transparent 65%);
+  font-size:clamp(24px,5vw,54px);
+  letter-spacing:5px;
+  color:#d9e5f2;
+}
+.about-copy p {
+  color:#91a5bc;
+  line-height:1.9;
+  font-size:14px;
+}
+.contact {
+  text-align:center;
+  padding-top:120px;
+  padding-bottom:120px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(23,76,125,.2),transparent 65%);
+}
+.contact h2 {
+  font-size:clamp(34px,7vw,76px);
+  font-weight:400;
+  margin:15px 0;
+}
+.contact p {
+  color:#91a5bc;
+  font-size:13px;
+  line-height:1.8;
+}
+.contact-link {
+  display:inline-block;
+  margin-top:24px;
+  border:1px solid #648db5;
+  padding:15px 24px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+footer {
+  padding:25px;
+  text-align:center;
+  color:#657c96;
+  border-top:1px solid rgba(140,180,220,.12);
+  font-size:9px;
+  letter-spacing:2px;
+}
+@media(max-width:700px) {
+  .nav { gap:12px; font-size:8px; }
+  .brand { font-size:10px; letter-spacing:2px; }
+  .journey { min-height:1450px; height:220vh; }
+  .journey-sticky { min-height:520px; }
+  .journey-title { top:9%; }
+  .device-shell {
+    width:96vw;
+    height:55vh;
+    min-height:280px;
+    border-radius:10px;
+  }
+  .device-glass { border-radius:10px; }
+  .model-controls { bottom:4%; }
+  .scroll-hint { display:none; }
+  .portfolio-grid,.about-layout { grid-template-columns:1fr; }
+  .portfolio-item { min-height:220px; }
+  .services { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
 }
 </style>
 </head>
 
 <body>
-<canvas id="world"></canvas>
+<header class="site-header">
+  <a class="brand" href="#top">NEXORA <span>ARTIFEX</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#craft">CRAFT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#about">STUDIO</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
 
-<script type="module">
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+<main id="top">
+  <section class="journey" id="masterpiece" aria-label="The V4 masterpiece">
+    <div class="journey-sticky" id="journeySticky">
+      <div class="journey-glow"></div>
 
-const canvas = document.getElementById("world");
+      <div class="journey-title" id="introCopy">
+        <div class="eyebrow">THE ART OF DIGITAL CREATION</div>
+        <h1>NEXORA ARTIFEX</h1>
+        <p>DESIGNED TO BE EXPERIENCED.</p>
+      </div>
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  alpha: false,
-  powerPreference: "high-performance"
-});
+      <div class="device-shell" id="deviceShell">
+        <iframe
+          id="v4Experience"
+          title="BLUCKY PRIME Virtual Laptop V4"
+          src="https://bluckyprime.github.io/virtual-laptop/foldable-oled-v4/?embed=1&amp;published=1"
+          loading="eager"
+          allow="autoplay; fullscreen"
+          allowfullscreen>
+        </iframe>
+        <div class="device-glass"></div>
+      </div>
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+      <div class="journey-outro" id="outroCopy">
+        <div class="eyebrow">BEYOND THE ORDINARY</div>
+        <h2>One object. A thousand possibilities.</h2>
+        <p>We create digital experiences that make people stop and look.</p>
+      </div>
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x030711);
-scene.fog = new THREE.FogExp2(0x030711, 0.018);
+      <div class="model-controls">
+        <button class="model-toggle" id="modelToggle" type="button">
+          INTERACT WITH THE OBJECT
+        </button>
+      </div>
 
-const camera = new THREE.PerspectiveCamera(
-  52,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  180
-);
+      <div class="scroll-hint">SCROLL TO DISCOVER</div>
+    </div>
+  </section>
 
-camera.position.set(0, 5.2, 15.5);
-camera.lookAt(0, 3.0, 0);
+  <section class="section" id="craft">
+    <div class="section-heading">
+      <div class="eyebrow">01 / DIGITAL CRAFT</div>
+      <h2>Not just a website.<br>A world of its own.</h2>
+      <p>
+        We shape digital spaces around a brand's character —
+        combining visual design, motion and purposeful interaction
+        into one connected experience.
+      </p>
+    </div>
 
-const clock = new THREE.Clock();
+    <div class="portfolio-grid">
+      <article class="portfolio-item">
+        <small>IMMERSIVE EXPERIENCES</small>
+        <h3>Worlds that invite discovery.</h3>
+        <p>Distinctive digital environments with depth, movement and a clear identity.</p>
+      </article>
+      <article class="portfolio-item">
+        <small>INTERACTIVE OBJECTS</small>
+        <h3>Designed to respond.</h3>
+        <p>Products and ideas presented through purposeful, tactile digital interactions.</p>
+      </article>
+    </div>
+  </section>
 
-scene.add(new THREE.HemisphereLight(0x9dbbdf, 0x080d18, 1.0));
+  <section class="section" id="services">
+    <div class="section-heading">
+      <div class="eyebrow">02 / WHAT WE CREATE</div>
+      <h2>Digital work with a point of view.</h2>
+      <p>Every project begins with its own identity, not a generic template.</p>
+    </div>
 
-const keyLight = new THREE.DirectionalLight(0xe0eaff, 2.1);
-keyLight.position.set(-7, 12, 8);
-scene.add(keyLight);
+    <div class="services">
+      <article class="service">
+        <div class="number">01 — WEB</div>
+        <h3>Bespoke Websites</h3>
+        <p>Premium websites shaped around your business, audience and visual identity.</p>
+      </article>
+      <article class="service">
+        <div class="number">02 — EXPERIENCE</div>
+        <h3>Interactive Experiences</h3>
+        <p>Motion, responsive objects and digital storytelling that reward exploration.</p>
+      </article>
+      <article class="service">
+        <div class="number">03 — IDENTITY</div>
+        <h3>Digital Art Direction</h3>
+        <p>A coherent visual language across the details people see and remember.</p>
+      </article>
+    </div>
+  </section>
 
-const silverLight = new THREE.PointLight(0x9dbfe9, 34, 28, 2);
-silverLight.position.set(0, 7, -3);
-scene.add(silverLight);
+  <section class="section" id="about">
+    <div class="about-layout">
+      <div class="about-mark">N / A</div>
+      <div class="about-copy">
+        <div class="eyebrow">03 / THE STUDIO</div>
+        <h2>THE ART OF DIGITAL CREATION</h2>
+        <p>
+          NEXORA ARTIFEX is a creative digital studio focused on
+          distinctive websites and immersive digital experiences.
+          We believe technology should disappear into the experience —
+          leaving behind something memorable.
+        </p>
+      </div>
+    </div>
+  </section>
 
-const blueLight = new THREE.PointLight(0x145dba, 24, 26, 2);
-blueLight.position.set(0, 3, -8);
-scene.add(blueLight);
+  <section class="section contact" id="contact">
+    <div class="eyebrow">04 / BEGIN SOMETHING DISTINCT</div>
+    <h2>Make your presence<br>unforgettable.</h2>
+    <p>Have an idea that deserves more than an ordinary website?</p>
+    <a class="contact-link" href="https://github.com/bluckyprime/nexora-artifex/issues">
+      START A PROJECT
+    </a>
+  </section>
+</main>
 
-const materials = {
-  floor: new THREE.MeshStandardMaterial({
-    color: 0x080e19,
-    metalness: 0.78,
-    roughness: 0.34
-  }),
-  wall: new THREE.MeshStandardMaterial({
-    color: 0x0a1422,
-    metalness: 0.72,
-    roughness: 0.38
-  }),
-  nickel: new THREE.MeshStandardMaterial({
-    color: 0x8799ad,
-    metalness: 0.94,
-    roughness: 0.2
-  }),
-  darkMetal: new THREE.MeshStandardMaterial({
-    color: 0x172536,
-    metalness: 0.9,
-    roughness: 0.25
-  }),
-  blue: new THREE.MeshStandardMaterial({
-    color: 0x123f70,
-    emissive: 0x092b58,
-    emissiveIntensity: 0.55,
-    metalness: 0.55,
-    roughness: 0.28
-  })
-};
+<footer>NEXORA ARTIFEX · THE ART OF DIGITAL CREATION</footer>
 
-function addBox(parent, size, position, material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(size[0], size[1], size[2]),
-    material
-  );
-  mesh.position.set(position[0], position[1], position[2]);
-  parent.add(mesh);
-  return mesh;
-}
+<script>
+(() => {
+  const journey = document.getElementById("masterpiece");
+  const shell = document.getElementById("deviceShell");
+  const toggle = document.getElementById("modelToggle");
+  const intro = document.getElementById("introCopy");
+  const outro = document.getElementById("outroCopy");
+  const iframe = document.getElementById("v4Experience");
 
-function addRing(parent, radius, tube, position, material) {
-  const mesh = new THREE.Mesh(
-    new THREE.TorusGeometry(radius, tube, 12, 128),
-    material
-  );
-  mesh.position.set(position[0], position[1], position[2]);
-  parent.add(mesh);
-  return mesh;
-}
+  let interacting = false;
+  let raf = 0;
 
-/* ----------------------------------------------------------
-   ARCHITECTURAL SPACE
----------------------------------------------------------- */
-
-addBox(scene, [42, 0.5, 42], [0, -0.35, 0], materials.floor);
-addBox(scene, [42, 0.5, 42], [0, 12.2, 0], materials.wall);
-
-addBox(scene, [0.5, 12, 42], [-21, 5.8, 0], materials.wall);
-addBox(scene, [0.5, 12, 42], [21, 5.8, 0], materials.wall);
-addBox(scene, [42, 12, 0.5], [0, 5.8, -21], materials.wall);
-
-/* Restrained architectural floor lines */
-for (const x of [-15, -10, 10, 15]) {
-  addBox(
-    scene,
-    [0.018, 0.012, 34],
-    [x, -0.085, 0],
-    materials.blue
-  );
-}
-
-for (const z of [-15, -10, 10, 15]) {
-  addBox(
-    scene,
-    [34, 0.012, 0.018],
-    [0, -0.085, z],
-    materials.blue
-  );
-}
-
-/* Tall side architectural ribs */
-for (const side of [-1, 1]) {
-  for (const z of [-14, -7, 0, 7, 14]) {
-    addBox(
-      scene,
-      [0.22, 10.4, 0.32],
-      [side * 19.7, 5.0, z],
-      materials.darkMetal
-    );
-
-    addBox(
-      scene,
-      [0.035, 9.7, 0.035],
-      [side * 19.55, 5.0, z + 0.22],
-      materials.nickel
-    );
+  function clamp(v) {
+    return Math.max(0, Math.min(1, v));
   }
-}
 
-/* ----------------------------------------------------------
-   CENTRAL ARCHITECTURAL MASTERPIECE
----------------------------------------------------------- */
+  function updateJourney() {
+    raf = 0;
 
-const central = new THREE.Group();
-central.position.set(0, 0, -7);
-scene.add(central);
+    const rect = journey.getBoundingClientRect();
+    const range = Math.max(1, journey.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / range);
 
-/* Monumental vertical metallic portal */
-const portal = new THREE.Mesh(
-  new THREE.TorusGeometry(4.2, 0.12, 18, 160),
-  materials.nickel
-);
-portal.scale.set(0.82, 1.32, 1);
-portal.position.set(0, 5.3, 0);
-central.add(portal);
-
-/* Inner restrained blue line */
-const innerPortal = new THREE.Mesh(
-  new THREE.TorusGeometry(3.92, 0.025, 10, 160),
-  materials.blue
-);
-innerPortal.scale.set(0.82, 1.32, 1);
-innerPortal.position.set(0, 5.3, 0.08);
-central.add(innerPortal);
-
-/* Floating circular base */
-const base = new THREE.Mesh(
-  new THREE.CylinderGeometry(3.6, 3.85, 0.32, 96),
-  materials.darkMetal
-);
-base.position.set(0, 0.05, 0);
-central.add(base);
-
-const baseTop = new THREE.Mesh(
-  new THREE.CylinderGeometry(3.35, 3.5, 0.08, 96),
-  materials.nickel
-);
-baseTop.position.set(0, 0.25, 0);
-central.add(baseTop);
-
-const baseLine = new THREE.Mesh(
-  new THREE.TorusGeometry(3.52, 0.035, 10, 120),
-  materials.blue
-);
-baseLine.rotation.x = Math.PI / 2;
-baseLine.position.set(0, 0.24, 0);
-central.add(baseLine);
-
-/* Vertical side fins around the central object */
-for (const side of [-1, 1]) {
-  const fin = addBox(
-    central,
-    [0.16, 7.5, 0.32],
-    [side * 5.0, 4.0, -0.1],
-    materials.nickel
-  );
-  fin.rotation.z = side * -0.08;
-}
-
-/* ----------------------------------------------------------
-   SUBTLE DISTANT LIGHT POINTS
----------------------------------------------------------- */
-
-const starGeometry = new THREE.BufferGeometry();
-const starPositions = [];
-
-for (let i = 0; i < 180; i++) {
-  const x = (Math.random() - 0.5) * 38;
-  const y = 1.0 + Math.random() * 10;
-  const z = -20 + Math.random() * 8;
-  starPositions.push(x, y, z);
-}
-
-starGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(starPositions, 3)
-);
-
-const stars = new THREE.Points(
-  starGeometry,
-  new THREE.PointsMaterial({
-    color: 0x7897bb,
-    size: 0.035,
-    transparent: true,
-    opacity: 0.45,
-    sizeAttenuation: true
-  })
-);
-scene.add(stars);
-
-/* ----------------------------------------------------------
-   CAMERA: DRAG TO LOOK
----------------------------------------------------------- */
-
-let pointerDown = false;
-let lastX = 0;
-let lastY = 0;
-let yaw = 0;
-let pitch = -0.10;
-let targetYaw = 0;
-let targetPitch = -0.10;
-
-function updateCamera() {
-  yaw += (targetYaw - yaw) * 0.045;
-  pitch += (targetPitch - pitch) * 0.045;
-
-  const radius = 15.5;
-  camera.position.x = Math.sin(yaw) * radius;
-  camera.position.z = Math.cos(yaw) * radius;
-  camera.position.y = 5.2 + pitch * 5;
-
-  camera.lookAt(0, 3.2, -5);
-}
-
-canvas.addEventListener("pointerdown", async (event) => {
-  pointerDown = true;
-  lastX = event.clientX;
-  lastY = event.clientY;
-
-  try {
-    if (!document.fullscreenElement &&
-        document.documentElement.requestFullscreen) {
-      await document.documentElement.requestFullscreen();
+    let scale;
+    if (progress < 0.46) {
+      scale = 0.34 + (progress / 0.46) * 0.66;
+    } else {
+      scale = 1 - ((progress - 0.46) / 0.54) * 0.58;
     }
-  } catch (error) {
-    // Fullscreen can be unavailable in some browsers.
+
+    journey.style.setProperty("--model-scale", scale.toFixed(4));
+    journey.style.setProperty(
+      "--intro-opacity",
+      clamp(1 - progress * 2.3).toFixed(4)
+    );
+    journey.style.setProperty(
+      "--outro-opacity",
+      clamp((progress - 0.62) / 0.30).toFixed(4)
+    );
   }
 
-  try {
-    canvas.setPointerCapture(event.pointerId);
-  } catch (error) {}
-});
+  function requestUpdate() {
+    if (!raf) raf = requestAnimationFrame(updateJourney);
+  }
 
-canvas.addEventListener("pointermove", (event) => {
-  if (!pointerDown) return;
+  window.addEventListener("scroll", requestUpdate, {passive:true});
+  window.addEventListener("resize", requestUpdate);
+  requestUpdate();
 
-  const dx = event.clientX - lastX;
-  const dy = event.clientY - lastY;
+  toggle.addEventListener("click", () => {
+    interacting = !interacting;
+    shell.classList.toggle("interacting", interacting);
+    toggle.textContent = interacting
+      ? "RETURN TO SCROLL"
+      : "INTERACT WITH THE OBJECT";
+  });
 
-  lastX = event.clientX;
-  lastY = event.clientY;
-
-  targetYaw -= dx * 0.003;
-  targetPitch = THREE.MathUtils.clamp(
-    targetPitch - dy * 0.002,
-    -0.38,
-    0.38
-  );
-});
-
-function releasePointer() {
-  pointerDown = false;
-}
-
-canvas.addEventListener("pointerup", releasePointer);
-canvas.addEventListener("pointercancel", releasePointer);
-canvas.addEventListener("lostpointercapture", releasePointer);
-
-/* ----------------------------------------------------------
-   RESIZE
----------------------------------------------------------- */
-
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 1.25)
-  );
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-/* ----------------------------------------------------------
-   RENDER
----------------------------------------------------------- */
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const elapsed = clock.getElapsedTime();
-
-  updateCamera();
-
-  central.rotation.y = Math.sin(elapsed * 0.12) * 0.025;
-  silverLight.intensity = 34 + Math.sin(elapsed * 0.5) * 2;
-
-  renderer.render(scene, camera);
-}
-
-animate();
-
-/* PWA service worker */
+  iframe.addEventListener("load", () => {
+    // The model remains non-interactive until explicitly selected.
+    iframe.style.pointerEvents = interacting ? "auto" : "none";
+  });
+})();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.warn("PWA registration:", error));
+      .catch(error => console.warn("Service worker:", error));
   });
 }
 </script>
