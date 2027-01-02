@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "nexora-clean-foundation-v1";
+const CACHE_NAME = "nexora-artifex-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -30,6 +30,21 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Always ask the network first for the page itself.
+  if (event.request.mode === "navigate" ||
+      url.pathname.endsWith("/index.html")) {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache =>
+          cache.put(event.request, copy)
+        );
+        return response;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cached =>
